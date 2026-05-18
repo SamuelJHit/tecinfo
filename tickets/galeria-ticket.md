@@ -123,11 +123,29 @@ O ícone dentro do link é pequeno e quadrado: `1.1rem` de largura e `1.1rem` de
 
 ---
 
+#### Entrega via GitHub
+
+1. Crie uma branch com o nome `feature/galeria-[seu-nome]` (ex.: `feature/galeria-ana`).
+2. Faça o commit do arquivo `article.html` nessa branch.
+3. **Não faça merge** para a `main` — a entrega é feita na branch separada.
+4. Envie o link da branch ou do commit ao professor.
+
+```bash
+# Exemplo de fluxo Git
+git checkout -b feature/galeria-ana
+git add article.html
+git commit -m "feat: implementa cartão de perfil da galeria"
+git push origin feature/galeria-ana
+```
+
+---
+
 #### DoD
 
 - [ ] Arquivo aberto diretamente no Chrome: layout correto, badges com cores das linguagens e links sociais funcionando.
 - [ ] DevTools aberto (F12): sem erros no console e sem falha no carregamento dos ícones externos.
 - [ ] Arquivo submetido à API de análise: feedback recebido com pontuação.
+- [ ] Branch criada no GitHub com o arquivo `article.html` commitado.
 - [ ] Código revisado pelo Tech Lead (professor).
 
 ---

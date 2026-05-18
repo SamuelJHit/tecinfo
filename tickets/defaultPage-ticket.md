@@ -252,3 +252,41 @@ Fundo verde claro (`#e6f4ea`). Borda `1px solid #a8d5b5`. Cantos arredondados (`
 - [ ] O botão está visível na página
 - [ ] Ao clicar no botão, a mensagem de alerta aparece na tela
 - [ ] O alerta começa oculto (invisível antes do clique)
+
+---
+
+## Entrega via GitHub
+
+1. Crie uma branch com o nome `feature/default-page-[seu-nome]` (ex.: `feature/default-page-pedro`).
+2. Faça o commit de **todos os arquivos** da pasta `defaultPage/` nessa branch.
+3. **Não faça merge** para a `main` — a entrega é feita na branch separada.
+4. Envie o link da branch ou do commit ao professor.
+
+```bash
+# Exemplo de fluxo Git
+git checkout -b feature/default-page-pedro
+git add defaultPage/
+git commit -m "feat: implementa default page com sidebar e cards"
+git push origin feature/default-page-pedro
+```
+
+**Estrutura de arquivos esperada na branch:**
+```
+defaultPage/
+  pages/
+    defaultPage.html
+    importacoes.html
+  css/
+    defaultPage.css
+```
+
+---
+
+## DoD
+
+- [ ] Arquivo aberto diretamente no Chrome: layout com sidebar, header, topbar e cards corretos.
+- [ ] Navegação entre `defaultPage.html` e `importacoes.html` funcionando pelos links da sidebar.
+- [ ] DevTools aberto (F12): sem erros no console.
+- [ ] Botão de importação exibindo o alerta ao ser clicado.
+- [ ] Branch criada no GitHub com todos os arquivos commitados.
+- [ ] Código revisado pelo Tech Lead (professor).
