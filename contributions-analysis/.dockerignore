@@ -1,0 +1,14 @@
+.git
+.gitignore
+*.exe
+Dockerfile
+.dockerignore
+Makefile
+docker-compose.yml
+start-app.sh
+.env
+.env.local
+node_modules
+database/postgres/data
+analysis/data
+api

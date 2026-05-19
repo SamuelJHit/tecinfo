@@ -1,0 +1,152 @@
+services:
+  # --- INFRAESTRUTURA (Bancos de dados e Message Broker) ---
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: contributions-analysis-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-contributions_analysis}
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - tecinfo-network
+    # Segurança: Portas não são expostas publicamente. Apenas containers na rede interna conversam com o banco.
+
+  mongodb:
+    image: mongo:6-jammy
+    container_name: contributions-portal-db
+    restart: unless-stopped
+    command: ["--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - tecinfo-network
+    # Segurança: Sem exposição pública de porta para proteger dados de submissão dos alunos.
+
+  # Container utilitário para auto-inicializar o replica set do MongoDB
+  mongo-init:
+    image: mongo:6-jammy
+    container_name: mongo-init-replica
+    depends_on:
+      - mongodb
+    networks:
+      - tecinfo-network
+    entrypoint: >
+      bash -c "
+      echo 'Aguardando o MongoDB iniciar...' &&
+      sleep 5 &&
+      mongosh --host mongodb:27017 --eval 'rs.status().ok || rs.initiate({_id: \"rs0\", members: [{_id: 0, host: \"mongodb:27017\"}]})' &&
+      echo 'Replica Set rs0 inicializado com sucesso!'
+      "
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: contributions-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - tecinfo-network
+    # Segurança: Painel de gerência e fila restritos à rede interna.
+
+  # --- APLICAÇÕES TECINFO ---
+
+  contributions-analysis:
+    build:
+      context: ./contributions-analysis
+      dockerfile: Dockerfile
+    container_name: tecinfo-analysis-api
+    restart: unless-stopped
+    environment:
+      ADDRESS: :8080
+      DB_DRIVER: postgres
+      DB_NAME: ${DB_NAME:-contributions_analysis}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      JWT_SECRET: ${JWT_SECRET}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
+      RABBITMQ_URL: amqp://${RABBITMQ_DEFAULT_USER}:${RABBITMQ_DEFAULT_PASS}@rabbitmq:5672/
+      ENABLE_TOKEN_GATING: "true"
+    depends_on:
+      - postgres
+      - rabbitmq
+    networks:
+      - tecinfo-network
+
+  galery:
+    build:
+      context: ./galery
+      dockerfile: Dockerfile
+    container_name: tecinfo-galery-ws
+    restart: unless-stopped
+    environment:
+      RABBITMQ_URL: amqp://${RABBITMQ_DEFAULT_USER}:${RABBITMQ_DEFAULT_PASS}@rabbitmq:5672/
+    depends_on:
+      - rabbitmq
+    networks:
+      - tecinfo-network
+
+  contributions-portal:
+    build:
+      context: ./contributions-portal
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+        - NEXT_PUBLIC_ENABLE_TOKEN_GATING=true
+    container_name: tecinfo-portal-web
+    restart: unless-stopped
+    environment:
+      SUBMISSIONS_DATABASE_URL: mongodb://mongodb:27017/submissions?replicaSet=rs0&directConnection=true
+    depends_on:
+      - mongodb
+      - mongo-init
+    networks:
+      - tecinfo-network
+
+  # --- PROXY REVERSO E SSL AUTOMÁTICO ---
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: tecinfo-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - contributions-portal
+      - contributions-analysis
+      - galery
+    networks:
+      - tecinfo-network
+
+volumes:
+  postgres_data:
+    name: tecinfo_postgres_data
+  mongo_data:
+    name: tecinfo_mongo_data
+  rabbitmq_data:
+    name: tecinfo_rabbitmq_data
+  caddy_data:
+    name: tecinfo_caddy_data
+  caddy_config:
+    name: tecinfo_caddy_config
+
+networks:
+  tecinfo-network:
+    name: tecinfo-network
+    driver: bridge

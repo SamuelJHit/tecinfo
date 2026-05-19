@@ -1,0 +1,41 @@
+# --- CONFIGURAÇÃO CADDY DE PRODUÇÃO E SEGURANÇA ---
+# Substitua 'seu-dominio.com' pelo seu domínio real configurado na VPS.
+# Se quiser testar localmente antes pelo IP ou localhost, você pode usar ':80'.
+
+{
+    # E-mail para geração dos certificados SSL gratuitos da Let's Encrypt / ZeroSSL
+    email winnicius.moura@gmail.com
+}
+
+# Configuração para o domínio ou IP
+seu-dominio.com, :80 {
+    # Habilitar compressão moderna para melhor performance do site
+    encode gzip zstd
+
+    # --- CABEÇALHOS DE SEGURANÇA (Security Headers) ---
+    header {
+        # Proteção contra Clickjacking
+        X-Frame-Options "SAMEORIGIN"
+        # Proteção contra sniff de conteúdo MIME
+        X-Content-Type-Options "nosniff"
+        # Proteção ativa de Cross-Site Scripting (XSS)
+        X-XSS-Protection "1; mode=block"
+        # Controle de vazamento de referências de requisições
+        Referrer-Policy "no-referrer-when-downgrade"
+        # Strict Transport Security (HSTS) - Força HTTPS por 1 ano
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    }
+
+    # --- ENCAMINHAMENTOS (Proxy Reverso) ---
+
+    # Backend Go: Contributions Analysis API (Porta 8080)
+    reverse_proxy /contributions-analysis/api/* contributions-analysis:8080
+
+    # Backend Go: Gallery Websocket e Endpoint (Porta 8081)
+    reverse_proxy /ws galery:8081
+    reverse_proxy /health galery:8081
+
+    # Frontend Next.js: Contributions Portal (Porta 3000)
+    # Todos os caminhos restantes são direcionados para o front-end
+    reverse_proxy * contributions-portal:3000
+}
