@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="pagina.css">
+    <script src="index.js"></script>
+    <title>Document</title>
+</head>
+<body class="body">
+
+    <div>
+        <header class="container-headP">
+            <div class="boxP">
+                <h3>TecInfo</h3>
+            </div>
+
+            <h2 class="tituloP">Painel de Gerenciamento</h2>
+
+            <button class="btn-agendaP" onclick="dashboard()">Agenda consulta</button>
+        </header>
+    </div>
+
+    
+    <div class="container-center">
+            <aside class="sidebear">
+            <nav>
+                <a href="#">Lista de Clientes</a>
+                <a href="#">Ações de ADM</a>
+                <a href="#">Novo Cliente</a>
+            </nav>
+                <div class="status-wrapper">
+
+                    <button id="btnStatus" class="status-button">
+                        Status
+                    </button>
+
+                    <div id="statusDropdown" class="status-panel">
+                        <h4>Status do Sistema</h4>
+
+                        <button class="status-item analise">Em Análise</button>
+                        <button class="status-item manutencao">Em Manutenção</button>
+                        <button class="status-item pronto">Pronto para Retirada</button>
+                    </div>
+                </div>
+                
+            
+            </aside>
+
+                <div class="feed-wrapper">
+
+                    <button id="btnFeed" class="feed-button">
+                        Feed Log
+                    </button>
+
+                    <div id="feedDropdown" class="feed-panel">
+
+                        <h4>Ações recentes do sistema</h4>
+
+                        <button class="feed-item">
+                            10:15 - Novo cliente cadastrado: Carlos Silva.
+                        </button>
+
+                        <button class="feed-item">
+                            09:30 - Consulta de Maria Souza foi remarcada.
+                        </button>
+                    </div>
+
+                </div>
+
+    <main class="main-contentP">
+        
+
+            <h1 id="mensagem"></h1>
+
+        <div class="bloco">
+            <p class="card">Consultas de Hoje</p>
+            <p class="card">Clientes Atendidos</p>
+            <p class="card">Alertas Pendentes</p>
+        </div>
+        
+
+        <script>
+            let login = localStorage.getItem("login");
+
+            document.getElementById("mensagem").innerText = `Seja bem vindo! ${login}`;
+        </script>
+
+
+    </main>
+    </div>
+    
+    <footer>
+            <div class="container-rodape">
+                <div class="bloco-links">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">Termos de Serviço</a></li>
+                    </ul>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2026 Todos os direitos reservados por Samuel J.</p>
+                </div>
+            </div>
+    </footer>
+
+</body>
+</html>

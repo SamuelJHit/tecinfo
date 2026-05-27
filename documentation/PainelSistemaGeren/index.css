@@ -1,0 +1,180 @@
+/* reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, 'Segoe UI, Roboto, Helvetica Neve', sans-serif;
+}
+/* body */
+
+.body {
+    font-family: Arial, sans-serif;
+    min-width: 10vh;
+    background-color: rgb(224, 245, 247);
+}
+
+footer {
+    background-color: #222; 
+    color: #fff; 
+    padding: 40px 0; 
+    text-align: center; 
+    margin-top: auto;
+}
+
+.container-rodape {
+    display: flex; /* Alinha os blocos lado a lado */
+    justify-content: space-around;
+    flex-wrap: wrap; /* Quebra a linha em telas menores */
+    max-width: 1200px;
+    margin: 0 auto;
+    bottom: 10px;
+}
+
+footer a {
+    color: #00bcd4; /* Cor dos links */
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+
+}
+
+
+.box {
+    position: relative;
+    width: 100px;
+    height: 50px;
+    background: blue;
+    color: white;
+    text-align: center;
+
+}
+/* cabeçalho */
+
+.container-head {
+    background-color: blue;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.topo{
+    position: relative;
+    text-align: center;
+    color: white;
+    position: absolute;
+    top: 0;
+    left: 7.3%;
+    width: 1265.9px;
+    height: 50px;
+    background: blue;
+    box-shadow: 0 10px 25px -5px rgba( 0, 0, 0, 0.05), 0 8px 10px -6px rgba( 0, 0, 0, 0.02);
+
+    /*z-index: 1000;
+     transition: all 0.2s ease; */
+
+}
+.logo h3{
+    font-size: 24px;
+}
+
+.titulo {
+    font-size: 28px;
+}
+
+.btn-agenda {
+    background-color: white;
+    color: blue;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.buttonI {
+    background-color: blue;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+
+    cursor: pointer;
+    transition: 0.3s;
+    
+}
+
+.btn-agenda:hover {
+    background-color: #dbe9ff;
+}
+
+.buttonI:hover {
+    background-color: rgb(5, 5, 161);
+}
+
+/*main */
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+
+}
+
+.welcome-text {
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.footer-text{
+    margin-top: 20px;
+    background-color: rgb(189, 226, 228);
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+
+/* box login */
+.boxLogin {
+    background: white;
+    
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+/* input group */
+
+.input-group{
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label{
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input{
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
